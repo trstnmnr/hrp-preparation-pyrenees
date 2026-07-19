@@ -845,6 +845,9 @@ html>body{padding:0}</style>
       align-items: center;
       justify-content: flex-end;
     }
+    #hrp-mindmap .top-actions .btn {
+      justify-content: center;
+    }
     #hrp-mindmap h1 {
       margin: 0;
       font-weight: 500;
@@ -1529,6 +1532,27 @@ html>body{padding:0}</style>
     #hrp-mindmap .library-head p {
       color: var(--muted-foreground);
     }
+    #hrp-mindmap .library-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: flex-end;
+    }
+    #hrp-mindmap .library-actions,
+    #hrp-mindmap .table-heading {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    #hrp-mindmap .table-heading {
+      flex-wrap: nowrap;
+    }
+    #hrp-mindmap .table-info {
+      min-width: 2rem;
+      min-height: 2rem;
+      padding: 0.35rem;
+    }
     #hrp-mindmap .level-legend {
       display: flex;
       flex-wrap: wrap;
@@ -1623,7 +1647,8 @@ html>body{padding:0}</style>
         margin-top: 0.65rem;
       }
       #hrp-mindmap .route-map-wrap {
-        min-height: 9rem;
+        min-height: 0;
+        align-items: stretch;
         padding: 0.6rem;
       }
       #hrp-mindmap .route-label {
@@ -1638,8 +1663,23 @@ html>body{padding:0}</style>
         flex-direction: column;
         padding: 0.55rem 0.65rem 0.65rem;
       }
+      #hrp-mindmap .banner-source {
+        flex: 0 1 auto;
+        width: 100%;
+        text-wrap: pretty;
+      }
       #hrp-mindmap .map-expand-button {
         width: 100%;
+      }
+      #hrp-mindmap .top-actions,
+      #hrp-mindmap .top-actions .btn,
+      #hrp-mindmap .library-tools,
+      #hrp-mindmap .library-actions,
+      #hrp-mindmap .library-actions .btn {
+        width: 100%;
+      }
+      #hrp-mindmap .library-tools {
+        align-items: stretch;
       }
       #hrp-mindmap .map-dialog {
         width: calc(100vw - 1rem);
@@ -1711,7 +1751,7 @@ html>body{padding:0}</style>
         <p class="lede">Une lecture en trois temps : repères globaux au départ, détails utiles à l'effort, puis ressources plus ciblées selon le besoin.</p>
       </div>
       <div class="top-actions">
-        <div class="viz-badge" aria-label="Approche progressive">Navigation par niveaux</div>
+        <button type="button" class="btn btn-primary" id="jump-themes"><i data-lucide="compass" aria-hidden="true"></i>Explorer les 8 thèmes</button>
         <button type="button" class="btn" id="jump-resources"><i data-lucide="library" aria-hidden="true"></i>Voir les 19 ressources</button>
       </div>
     </div>
@@ -1802,7 +1842,7 @@ html>body{padding:0}</style>
       <div class="search-results viz-row" id="search-results" hidden aria-label="Résultats de recherche"></div>
     </div>
 
-    <div class="canvas">
+    <div class="canvas" id="theme-explorer">
       <section class="map" aria-label="Carte mentale interactive">
         <svg viewBox="0 0 920 650" role="img" aria-labelledby="hrp-title hrp-desc">
           <title id="hrp-title">Carte mentale de préparation à la HRP</title>
@@ -2026,14 +2066,12 @@ html>body{padding:0}</style>
 
         <div class="controls" aria-label="Actions">
           <button type="button" class="btn btn-primary" id="next-depth" aria-expanded="false">Afficher les ressources du thème</button>
-          <button type="button" class="btn" id="previous-theme">← Thème précédent</button>
-          <button type="button" class="btn" id="cycle-theme">Thème suivant →</button>
         </div>
         <nav class="theme-nav" aria-label="Accès direct aux huit thèmes">
           <p class="theme-nav-label text-small">Tous les thèmes</p>
           <div class="theme-menu" id="theme-menu"></div>
         </nav>
-        <p class="hint" id="hint">Toucher une ressource affiche son adresse pour la copier dans le navigateur de son choix.</p>
+        <p class="hint" id="hint">Les liens s'ouvrent dans un nouvel onglet. Leur adresse reste aussi disponible pour être copiée.</p>
       </aside>
     </div>
 
@@ -2043,10 +2081,16 @@ html>body{padding:0}</style>
           <h2 id="resource-library-title">Toutes les ressources, d'un coup d'œil</h2>
           <p>19 contenus uniques, classés par thème, format, durée et niveau de technicité.</p>
         </div>
-        <div class="level-legend" aria-label="Légende des niveaux">
-          <span class="viz-badge level-badge level-accessible">Accessible · rappel rapide</span>
-          <span class="viz-badge level-badge level-confirmed">Confirmé · pratique régulière</span>
-          <span class="viz-badge level-badge level-pointed">Pointu · contenu technique</span>
+        <div class="library-tools">
+          <div class="level-legend" aria-label="Légende des niveaux">
+            <span class="viz-badge level-badge level-accessible">Accessible · rappel rapide</span>
+            <span class="viz-badge level-badge level-confirmed">Confirmé · pratique régulière</span>
+            <span class="viz-badge level-badge level-pointed">Pointu · contenu technique</span>
+          </div>
+          <nav class="library-actions" aria-label="Navigation depuis le tableau des ressources">
+            <button type="button" class="btn" id="library-to-themes"><i data-lucide="network" aria-hidden="true"></i>Revenir aux thèmes</button>
+            <button type="button" class="btn btn-ghost" id="library-to-top"><i data-lucide="arrow-up" aria-hidden="true"></i>Haut de page</button>
+          </nav>
         </div>
       </div>
       <div class="table-responsive">
@@ -2056,14 +2100,13 @@ html>body{padding:0}</style>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="theme">Thème <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="title">Ressource <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="format">Format <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-              <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="duration">Durée <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-              <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="level">Niveau <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="duration">Durée <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les durées" data-tooltip="Le signe ≈ indique une estimation pour une consultation ciblée. Les durées des podcasts sont celles annoncées par les éditeurs."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
+              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="level">Niveau <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les niveaux" data-tooltip="Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
             </tr>
           </thead>
           <tbody id="resource-library-body"></tbody>
         </table>
       </div>
-      <p class="hint text-small">Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité. Le signe ≈ indique une estimation pour une lecture ou une consultation ciblée ; les durées des podcasts sont celles annoncées par les éditeurs.</p>
     </section>
   </div>
 
@@ -2245,8 +2288,6 @@ html>body{padding:0}</style>
       const detail = root.querySelector('.detail');
       const badges = root.querySelector('#detail-badges');
       const nextDepth = root.querySelector('#next-depth');
-      const previousTheme = root.querySelector('#previous-theme');
-      const cycleTheme = root.querySelector('#cycle-theme');
       const searchInput = root.querySelector('#hrp-search');
       const searchStatus = root.querySelector('#search-status');
       const searchResults = root.querySelector('#search-results');
@@ -2258,9 +2299,14 @@ html>body{padding:0}</style>
       const resourceFeedback = root.querySelector('#resource-feedback');
       const detailPosition = root.querySelector('#detail-position');
       const progressFill = root.querySelector('#progress-fill');
+      const jumpThemes = root.querySelector('#jump-themes');
       const jumpResources = root.querySelector('#jump-resources');
+      const themeExplorer = root.querySelector('#theme-explorer');
       const resourceLibrary = root.querySelector('#resource-library');
       const resourceLibraryBody = root.querySelector('#resource-library-body');
+      const libraryToThemes = root.querySelector('#library-to-themes');
+      const libraryToTop = root.querySelector('#library-to-top');
+      const pageTop = root.querySelector('.topline');
       const themeMenu = root.querySelector('#theme-menu');
       const sortControls = Array.from(root.querySelectorAll('[data-sort]'));
       const order = ['overview', 'route', 'weather', 'effort', 'material', 'food', 'team', 'fallbacks'];
@@ -2388,8 +2434,9 @@ html>body{padding:0}</style>
 
       const catalog = new Map();
       root.querySelectorAll('.resource-list a').forEach(link => {
-        link.removeAttribute('target');
-        link.setAttribute('data-tooltip', "Afficher l'adresse à copier");
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('data-tooltip', 'Ouvrir dans un nouvel onglet');
         const href = link.getAttribute('href');
         const info = resourceInfo[href] || { format: 'Ressource web', language: 'À vérifier', duration: 'Durée variable', level: 'Confirmé', icon: 'external-link' };
         addResourceMetadata(link, info);
@@ -2437,7 +2484,9 @@ html>body{padding:0}</style>
           link.href = entry.href;
           link.className = 'resource-link';
           link.textContent = entry.title;
-          link.setAttribute('data-tooltip', "Afficher l'adresse à copier");
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.setAttribute('data-tooltip', 'Ouvrir dans un nouvel onglet');
           titleCell.append(link);
 
           const formatCell = document.createElement('td');
@@ -2524,10 +2573,6 @@ html>body{padding:0}</style>
         if (index < 0) index = 0;
         detailPosition.textContent = `${index + 1} sur ${order.length}`;
         progressFill.style.width = `${((index + 1) / order.length) * 100}%`;
-        const previousName = order[(index - 1 + order.length) % order.length];
-        const nextName = order[(index + 1) % order.length];
-        previousTheme.textContent = `← ${content[previousName].title}`;
-        cycleTheme.textContent = `${content[nextName].title} →`;
         themeMenu.querySelectorAll('[data-jump-theme]').forEach(button => {
           button.setAttribute('aria-pressed', button.dataset.jumpTheme === nodeName ? 'true' : 'false');
         });
@@ -2544,8 +2589,20 @@ html>body{padding:0}</style>
         if (node && root.contains(node)) activate(node.dataset.node);
       });
 
+      jumpThemes.addEventListener('click', () => {
+        scrollToSection(themeExplorer);
+      });
+
       jumpResources.addEventListener('click', () => {
         scrollToSection(resourceLibrary);
+      });
+
+      libraryToThemes.addEventListener('click', () => {
+        scrollToSection(themeExplorer);
+      });
+
+      libraryToTop.addEventListener('click', () => {
+        scrollToSection(pageTop);
       });
 
       sortControls.forEach(control => {
@@ -2572,18 +2629,6 @@ html>body{padding:0}</style>
         if (!activeResources) return;
         activeResources.hidden = !activeResources.hidden;
         updateResourceControl(current);
-      });
-
-      previousTheme.addEventListener('click', () => {
-        index = (index - 1 + order.length) % order.length;
-        show(order[index]);
-        scrollToSection(detail);
-      });
-
-      cycleTheme.addEventListener('click', () => {
-        index = (index + 1) % order.length;
-        show(order[index]);
-        scrollToSection(detail);
       });
 
       searchInput.addEventListener('input', () => {
@@ -2652,13 +2697,11 @@ html>body{padding:0}</style>
       root.addEventListener('click', event => {
         const link = event.target.closest('.resource-link');
         if (!link) return;
-        event.preventDefault();
         const resourceTitle = link.textContent.trim();
         resourceSelectedTitle.textContent = resourceTitle;
         resourceUrl.value = link.href;
         resourceReveal.hidden = false;
-        resourceFeedback.textContent = 'Sélectionner ou copier cette adresse, puis la coller dans le navigateur de son choix.';
-        resourceReveal.scrollIntoView({ block: 'nearest' });
+        resourceFeedback.textContent = "Le lien s'ouvre dans un nouvel onglet. Cette adresse peut aussi être copiée si nécessaire.";
       });
 
       copyResourceUrl.addEventListener('click', async () => {
