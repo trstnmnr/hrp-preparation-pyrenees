@@ -1,0 +1,43 @@
+name: Verify site
+
+on:
+  pull_request:
+    paths:
+      - index.html
+      - build.mjs
+      - package.json
+      - publication-manifest.json
+      - robots.txt
+      - scripts/**
+      - .github/workflows/verify.yml
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+      - build.mjs
+      - package.json
+      - publication-manifest.json
+      - robots.txt
+      - scripts/**
+      - .github/workflows/verify.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run check
+      - run: npm run build

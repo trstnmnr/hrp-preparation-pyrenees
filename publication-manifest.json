@@ -1,0 +1,43 @@
+{
+  "title": "HRP - carte mentale de préparation",
+  "description": "Carte mentale interactive et ressources spécialisées pour préparer une traversée de la Haute Route Pyrénéenne.",
+  "preferred_slug": "hrp-preparation-pyrenees",
+  "publish_access": "public",
+  "withdraw_access": "custom_owner_only",
+  "temporary_public": {
+    "publish_after_user_validation": true,
+    "user_validation_recorded_at": "2026-07-19T09:11:46+02:00",
+    "published_at": "2026-07-19T09:24:52+02:00",
+    "last_updated_at": "2026-07-19T14:07:46+02:00",
+    "withdraw_at": "2026-08-31T12:00:00+02:00",
+    "timezone": "Europe/Paris",
+    "withdraw_automation_id": "retirer-le-site-hrp-public"
+  },
+  "sites": {
+    "project_id": "appgprj_6a5c78f606948191b5bc443d7f27b091",
+    "version_number": 8,
+    "version_id": "appgprj_6a5c78f606948191b5bc443d7f27b091~appgver_235ed5b1f2b48191b64c45dda309bbe1",
+    "deployment_id": "appgdep_6a5cbdfc63e08191a454f43cda1a8f26",
+    "commit_sha": "19165561e932707f0dd075bb63005264978d0a3b",
+    "public_url": "https://hrp-preparation-pyrenees.tristan-meunier.chatgpt.site",
+    "access_mode": "public"
+  },
+  "custom_domain": null,
+  "analytics": false,
+  "environment_variables": [],
+  "search_indexing": "discouraged",
+  "contains_exact_departure_time": true,
+  "contains_person_names": false,
+  "contains_live_location": false,
+  "source_provenance": {
+    "source_file": "../carte-mentale-hrp-partage.html",
+    "source_sha256": "a267ccbe871123a66e2b26716993cbaf22b10591b0b3d437443231657db85910",
+    "index_sha256": "d153ef1ac719bead593373544d33c94da9046f84960a5a2f38e2b83f8a6bd798"
+  },
+  "draft_update": {
+    "based_on_version_number": 8,
+    "deployed_index_sha256": "d153ef1ac719bead593373544d33c94da9046f84960a5a2f38e2b83f8a6bd798",
+    "publication_requires_user_confirmation": false
+  },
+  "status": "published_temporarily"
+}
