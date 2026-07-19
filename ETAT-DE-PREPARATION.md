@@ -1,7 +1,7 @@
 # État de préparation
 
 Date du contrôle : 19 juillet 2026  
-État : **préparation locale terminée, aucune transmission externe**
+État : **validation enregistrée, aucune transmission externe à cet instant**
 
 ## Réalisé
 
@@ -32,8 +32,6 @@ Commande de contrôle :
 
 ## Restant volontairement en attente
 
-- validation explicite des informations rendues publiques ;
-- choix de la date et de l'heure de retrait ;
 - création du projet OpenAI Sites ;
 - transmission du dépôt source ;
 - aperçu hébergé et test visuel réel ;
@@ -46,6 +44,6 @@ nécessite une autorisation. Aucun contournement n'a été tenté.
 
 ## Reprise
 
-Ouvrir `VALIDATION-PUBLICATION.md`, confirmer les quatre cases et renseigner
-l'échéance de retrait. La publication ne doit pas commencer avant cette étape.
-
+La validation est enregistrée dans `VALIDATION-PUBLICATION.md`. L'échéance de
+retrait est fixée au 31 août 2026 à 12 h, heure de Paris. La prochaine action est
+la création du projet Sites à partir du commit local validé.

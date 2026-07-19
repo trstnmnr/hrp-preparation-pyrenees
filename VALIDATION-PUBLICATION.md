@@ -2,12 +2,12 @@
 
 ## Décisions indispensables
 
-- [ ] J'accepte qu'une personne possédant le lien puisse consulter et retransmettre le site sans connexion.
-- [ ] J'accepte que le départ du samedi 25 juillet 2026 à 14 h 30 soit visible publiquement.
-- [ ] Je confirme le moment auquel l'accès public devra être retiré.
-- [ ] Je confirme que l'adresse publique pourra être envoyée dans WhatsApp ou Signal.
+- [oui] J'accepte qu'une personne possédant le lien puisse consulter et retransmettre le site sans connexion.
+- [oui] J'accepte que le départ du samedi 25 juillet 2026 à 14 h 30 soit visible publiquement.
+- [fait] Je confirme le moment auquel l'accès public devra être retiré.
+- [oui] Je confirme que l'adresse publique pourra être envoyée dans WhatsApp ou Signal.
 
-Date et heure de retrait souhaitées : **à compléter**  
+Date et heure de retrait souhaitées : **31 août 2026 à 12 h**
 Fuseau horaire proposé : **Europe/Paris**
 
 ## Paramètres proposés
@@ -43,4 +43,3 @@ départ.
 
 Le retrait n'est pas considéré comme terminé tant que l'inaccessibilité publique
 n'a pas été vérifiée.
-

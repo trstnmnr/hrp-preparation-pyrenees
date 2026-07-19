@@ -2,11 +2,12 @@
 
 ## Statut
 
-**PRÊT LOCALEMENT - NON PUBLIÉ**
+**VALIDÉ POUR SITES - NON PUBLIÉ**
 
-Ce dossier est une copie de travail destinée à OpenAI Sites. Aucun fichier de ce
-dossier n'a été envoyé vers un service externe et aucune URL publique n'a été
-créée.
+Ce dossier est une copie de travail destinée à OpenAI Sites. Les informations
+rendues publiques et l'échéance de retrait ont été validées. À ce stade, aucun
+fichier n'a encore été envoyé vers un service externe et aucune URL publique
+n'a été créée.
 
 ## Contenu
 
@@ -49,6 +50,6 @@ n'est envoyé volontairement vers eux.
 
 ## Prochaine action unique
 
-Compléter et valider `VALIDATION-PUBLICATION.md`. Seulement ensuite, créer le
-projet Sites, transmettre la source, enregistrer une version et la publier.
-
+Créer le projet Sites, transmettre le commit validé, enregistrer une version,
+vérifier son aperçu puis publier. Le retrait est fixé au 31 août 2026 à 12 h,
+heure de Paris.

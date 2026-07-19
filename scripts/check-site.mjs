@@ -34,10 +34,16 @@ requireCondition(!html.includes('<iframe'), 'La version Sites ne doit pas utilis
 requireCondition(!/<form\b/i.test(html), 'Un formulaire inattendu est présent.');
 requireCondition(!/\b(?:mailto|tel):/i.test(html), 'Une adresse électronique ou un téléphone est directement exposé.');
 requireCondition(robots.trim() === 'User-agent: *\nDisallow: /', 'robots.txt doit refuser toute exploration.');
-requireCondition(manifest.status === 'local_ready_not_uploaded', 'Le statut local du manifeste est incorrect.');
+requireCondition(
+  manifest.status === 'approved_for_sites_upload_not_published',
+  'Le statut de validation du manifeste est incorrect.'
+);
 requireCondition(manifest.publish_access === 'public', 'Le mode de publication prévu doit être public.');
 requireCondition(manifest.withdraw_access === 'admins_only', 'Le mode de retrait prévu doit être admins_only.');
-requireCondition(manifest.temporary_public.withdraw_at === null, 'Aucune échéance ne doit être inventée avant validation.');
+requireCondition(
+  manifest.temporary_public.withdraw_at === '2026-08-31T12:00:00+02:00',
+  'L’échéance de retrait validée est absente ou incorrecte.'
+);
 requireCondition(Buffer.byteLength(html) < 2_000_000, 'Le fichier HTML dépasse la limite locale de 2 Mo.');
 requireCondition(
   sha256(html) === manifest.source_provenance.index_sha256,
@@ -105,4 +111,4 @@ console.log(`- ${inlineScripts.length} scripts intégrés : syntaxe valide`);
 console.log(`- ${externalScripts.length} scripts externes : liste autorisée`);
 console.log(`- ${resourceLinks.length} liens de ressources : HTTPS`);
 console.log('- aucune collecte, persistance ou géolocalisation détectée');
-console.log('- statut : local prêt, non envoyé, non publié');
+console.log('- statut : validé pour envoi vers Sites, non publié');

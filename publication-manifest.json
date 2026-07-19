@@ -6,7 +6,8 @@
   "withdraw_access": "admins_only",
   "temporary_public": {
     "publish_after_user_validation": true,
-    "withdraw_at": null,
+    "user_validation_recorded_at": "2026-07-19T09:11:46+02:00",
+    "withdraw_at": "2026-08-31T12:00:00+02:00",
     "timezone": "Europe/Paris"
   },
   "custom_domain": null,
@@ -21,5 +22,5 @@
     "source_sha256": "a267ccbe871123a66e2b26716993cbaf22b10591b0b3d437443231657db85910",
     "index_sha256": "24d64062644ae21312c14da17700b81f563e07b81ba4637afd892a33a81545a1"
   },
-  "status": "local_ready_not_uploaded"
+  "status": "approved_for_sites_upload_not_published"
 }
