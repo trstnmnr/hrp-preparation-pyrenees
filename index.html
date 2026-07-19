@@ -1351,6 +1351,13 @@ html>body{padding:0}</style>
       stroke: var(--primary);
       stroke-width: 2.6;
     }
+    #hrp-mindmap .connector-point {
+      fill: var(--line);
+      transition: fill 180ms ease;
+    }
+    #hrp-mindmap .connector-point.is-active {
+      fill: var(--primary);
+    }
     #hrp-mindmap .detail {
       padding: 1rem;
       border: 1px solid var(--border);
@@ -1788,6 +1795,26 @@ html>body{padding:0}</style>
         width: 100%;
         margin-bottom: 0.75rem;
       }
+      #hrp-mindmap .info-dialog.is-resource-guide {
+        width: calc(100vw - 1rem);
+        max-height: calc(100dvh - 1rem);
+        margin: auto auto 0.5rem;
+        padding: 0;
+        overflow: auto;
+        border-radius: 1.1rem 1.1rem 0.8rem 0.8rem;
+      }
+      #hrp-mindmap .info-dialog.is-resource-guide .info-dialog-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        margin: 0;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--popover);
+      }
+      #hrp-mindmap .info-dialog.is-resource-guide .info-dialog-content {
+        padding: 1rem;
+      }
       #hrp-mindmap .expedition-banner {
         min-height: 0;
       }
@@ -2042,13 +2069,20 @@ html>body{padding:0}</style>
           <title id="hrp-title">Carte mentale de préparation à la HRP</title>
           <desc id="hrp-desc">Un nœud central et sept branches cliquables qui ouvrent des conseils de plus en plus précis.</desc>
           <g class="connector-layer">
-            <path class="connector" data-edge="route" d="M 373 275 C 350 238, 325 185, 290 130" />
-            <path class="connector" data-edge="weather" d="M 373 320 C 345 320, 320 321, 285 322" />
-            <path class="connector" data-edge="effort" d="M 373 372 C 350 411, 325 462, 294 510" />
-            <path class="connector" data-edge="material" d="M 547 275 C 570 238, 595 185, 630 130" />
-            <path class="connector" data-edge="food" d="M 547 320 C 575 320, 600 321, 635 322" />
-            <path class="connector" data-edge="team" d="M 547 372 C 570 411, 595 462, 627 510" />
-            <path class="connector" data-edge="fallbacks" d="M 460 402 C 460 445, 460 488, 460 530" />
+            <path class="connector" data-edge="route" d="M 373 275 C 350 238, 325 185, 300 143" />
+            <path class="connector" data-edge="weather" d="M 373 320 C 345 320, 320 321, 295 322" />
+            <path class="connector" data-edge="effort" d="M 373 372 C 350 411, 325 462, 304 497" />
+            <path class="connector" data-edge="material" d="M 547 275 C 570 238, 595 185, 620 143" />
+            <path class="connector" data-edge="food" d="M 547 320 C 575 320, 600 321, 625 322" />
+            <path class="connector" data-edge="team" d="M 547 372 C 570 411, 595 462, 617 497" />
+            <path class="connector" data-edge="fallbacks" d="M 460 402 C 460 445, 460 488, 460 520" />
+            <circle class="connector-point" data-edge="route" cx="300" cy="143" r="3" />
+            <circle class="connector-point" data-edge="weather" cx="295" cy="322" r="3" />
+            <circle class="connector-point" data-edge="effort" cx="304" cy="497" r="3" />
+            <circle class="connector-point" data-edge="material" cx="620" cy="143" r="3" />
+            <circle class="connector-point" data-edge="food" cx="625" cy="322" r="3" />
+            <circle class="connector-point" data-edge="team" cx="617" cy="497" r="3" />
+            <circle class="connector-point" data-edge="fallbacks" cx="460" cy="520" r="3" />
           </g>
 
         </svg>
@@ -2481,6 +2515,7 @@ html>body{padding:0}</style>
       startDepartureCountdown(root);
       const nodes = Array.from(root.querySelectorAll('.node[data-node]'));
       const connectors = Array.from(root.querySelectorAll('.connector[data-edge]'));
+      const connectorPoints = Array.from(root.querySelectorAll('.connector-point[data-edge]'));
       const layers = new Map(Array.from(root.querySelectorAll('.layer[data-layer]')).map(el => [el.dataset.layer, el]));
       const title = root.querySelector('#detail-title');
       const summary = root.querySelector('#detail-summary');
@@ -2781,6 +2816,9 @@ html>body{padding:0}</style>
         connectors.forEach(connector => {
           connector.classList.toggle('is-active', connector.dataset.edge === nodeName);
         });
+        connectorPoints.forEach(point => {
+          point.classList.toggle('is-active', point.dataset.edge === nodeName);
+        });
         layers.forEach((layer, key) => layer.classList.toggle('is-visible', key === nodeName));
         const data = content[nodeName] || content.overview;
         title.textContent = data.title;
@@ -2934,6 +2972,7 @@ html>body{padding:0}</style>
 
       function openTableInfo(title, text, structuredContent = '') {
         tableInfoTitle.textContent = title;
+        tableInfoDialog.classList.toggle('is-resource-guide', Boolean(structuredContent));
         if (structuredContent) {
           tableInfoText.innerHTML = structuredContent;
           globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
