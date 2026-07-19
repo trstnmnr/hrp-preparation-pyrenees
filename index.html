@@ -1351,16 +1351,6 @@ html>body{padding:0}</style>
       stroke: var(--primary);
       stroke-width: 2.6;
     }
-    #hrp-mindmap .connector-point {
-      fill: var(--background);
-      stroke: var(--line);
-      stroke-width: 1.4;
-      transition: fill 180ms ease, stroke 180ms ease;
-    }
-    #hrp-mindmap .connector-point.is-active {
-      fill: var(--primary);
-      stroke: var(--primary);
-    }
     #hrp-mindmap .detail {
       padding: 1rem;
       border: 1px solid var(--border);
@@ -1583,7 +1573,7 @@ html>body{padding:0}</style>
       position: relative;
     }
     #hrp-mindmap .info-dialog {
-      width: min(30rem, calc(100vw - 1rem));
+      width: min(34rem, calc(100vw - 1rem));
       margin: auto;
       padding: 1rem;
       border: 1px solid var(--border);
@@ -1602,6 +1592,44 @@ html>body{padding:0}</style>
       align-items: center;
       justify-content: space-between;
       margin-bottom: 0.7rem;
+    }
+    #hrp-mindmap .info-dialog-content {
+      display: grid;
+      gap: 0.85rem;
+    }
+    #hrp-mindmap .resource-guide-intro {
+      color: var(--popover-foreground);
+    }
+    #hrp-mindmap .resource-guide-section {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.65rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    #hrp-mindmap .resource-guide-section > svg {
+      margin-top: 0.15rem;
+      color: var(--primary);
+    }
+    #hrp-mindmap .resource-guide-section h3 {
+      margin-bottom: 0.2rem;
+    }
+    #hrp-mindmap .resource-guide-note {
+      margin-top: 0.45rem;
+      color: var(--muted-foreground);
+    }
+    #hrp-mindmap .resource-guide-levels {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    #hrp-mindmap .resource-guide-levels li {
+      display: grid;
+      grid-template-columns: minmax(7.25rem, auto) minmax(0, 1fr);
+      gap: 0.6rem;
+      align-items: center;
     }
     #hrp-mindmap .level-legend {
       display: flex;
@@ -2021,13 +2049,6 @@ html>body{padding:0}</style>
             <path class="connector" data-edge="food" d="M 547 320 C 575 320, 600 321, 635 322" />
             <path class="connector" data-edge="team" d="M 547 372 C 570 411, 595 462, 627 510" />
             <path class="connector" data-edge="fallbacks" d="M 460 402 C 460 445, 460 488, 460 530" />
-            <circle class="connector-point" data-edge="route" cx="300" cy="143" r="4" />
-            <circle class="connector-point" data-edge="weather" cx="295" cy="322" r="4" />
-            <circle class="connector-point" data-edge="effort" cx="304" cy="497" r="4" />
-            <circle class="connector-point" data-edge="material" cx="620" cy="143" r="4" />
-            <circle class="connector-point" data-edge="food" cx="625" cy="322" r="4" />
-            <circle class="connector-point" data-edge="team" cx="617" cy="497" r="4" />
-            <circle class="connector-point" data-edge="fallbacks" cx="460" cy="520" r="4" />
           </g>
 
         </svg>
@@ -2285,7 +2306,7 @@ html>body{padding:0}</style>
         <h2 id="table-info-title">Information</h2>
         <button type="button" class="btn btn-ghost" id="table-info-close" aria-label="Fermer l'information"><i data-lucide="x" aria-hidden="true"></i></button>
       </div>
-      <p id="table-info-text"></p>
+      <div class="info-dialog-content" id="table-info-text"></div>
     </dialog>
   </div>
 
@@ -2460,7 +2481,6 @@ html>body{padding:0}</style>
       startDepartureCountdown(root);
       const nodes = Array.from(root.querySelectorAll('.node[data-node]'));
       const connectors = Array.from(root.querySelectorAll('.connector[data-edge]'));
-      const connectorPoints = Array.from(root.querySelectorAll('.connector-point[data-edge]'));
       const layers = new Map(Array.from(root.querySelectorAll('.layer[data-layer]')).map(el => [el.dataset.layer, el]));
       const title = root.querySelector('#detail-title');
       const summary = root.querySelector('#detail-summary');
@@ -2761,9 +2781,6 @@ html>body{padding:0}</style>
         connectors.forEach(connector => {
           connector.classList.toggle('is-active', connector.dataset.edge === nodeName);
         });
-        connectorPoints.forEach(point => {
-          point.classList.toggle('is-active', point.dataset.edge === nodeName);
-        });
         layers.forEach((layer, key) => layer.classList.toggle('is-visible', key === nodeName));
         const data = content[nodeName] || content.overview;
         title.textContent = data.title;
@@ -2848,7 +2865,28 @@ html>body{padding:0}</style>
           setMobileMenu(false);
           openTableInfo(
             'Comment lire les indications des ressources ?',
-            'Ces repères concernent les articles, cartes, podcasts et vidéos proposés sur le site. La durée indique le temps à prévoir pour les consulter ; le signe ≈ signale une estimation. Le niveau décrit les connaissances utiles pour les comprendre, pas leur qualité : Accessible = rappel rapide ; Confirmé = notions déjà pratiquées ; Pointu = contenu technique.'
+            '',
+            `<p class="resource-guide-intro">Ces repères aident à choisir parmi les articles, cartes, podcasts et vidéos proposés sur le site.</p>
+             <section class="resource-guide-section">
+               <i data-lucide="clock-3" aria-hidden="true"></i>
+               <div>
+                 <h3>Durée</h3>
+                 <p>Le temps à prévoir pour consulter la ressource.</p>
+                 <p class="resource-guide-note"><strong>≈</strong> signale une estimation. Pour un podcast, la durée est celle annoncée par l'éditeur.</p>
+               </div>
+             </section>
+             <section class="resource-guide-section">
+               <i data-lucide="gauge" aria-hidden="true"></i>
+               <div>
+                 <h3>Niveau de technicité</h3>
+                 <p>Les connaissances utiles pour comprendre la ressource, jamais sa qualité.</p>
+                 <ul class="resource-guide-levels">
+                   <li><span class="viz-badge level-badge level-accessible">Accessible</span><span>Rappel rapide</span></li>
+                   <li><span class="viz-badge level-badge level-confirmed">Confirmé</span><span>Notions déjà pratiquées</span></li>
+                   <li><span class="viz-badge level-badge level-pointed">Pointu</span><span>Contenu technique</span></li>
+                 </ul>
+               </div>
+             </section>`
           );
           return;
         }
@@ -2894,9 +2932,14 @@ html>body{padding:0}</style>
       globalThis.addEventListener('resize', updateTableScrollEdge, { passive: true });
       updateTableScrollEdge();
 
-      function openTableInfo(title, text) {
+      function openTableInfo(title, text, structuredContent = '') {
         tableInfoTitle.textContent = title;
-        tableInfoText.textContent = text;
+        if (structuredContent) {
+          tableInfoText.innerHTML = structuredContent;
+          globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+        } else {
+          tableInfoText.textContent = text;
+        }
         if (typeof tableInfoDialog.showModal === 'function') tableInfoDialog.showModal();
         else tableInfoDialog.setAttribute('open', '');
       }
