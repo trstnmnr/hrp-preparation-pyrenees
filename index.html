@@ -822,13 +822,26 @@ html>body{padding:0}</style>
     }
     #hrp-mindmap .frame {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       border-radius: 1rem;
       background:
         repeating-radial-gradient(ellipse at 8% 8%, transparent 0 2.2rem, color-mix(in srgb, var(--border) 35%, transparent) 2.25rem 2.3rem),
         radial-gradient(circle at 82% 8%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 34%),
         linear-gradient(145deg, var(--bg2), var(--background));
       padding: 1.2rem;
+    }
+    #hrp-mindmap .mobile-site-nav,
+    #hrp-mindmap .mobile-only,
+    #hrp-mindmap .table-scroll-cue,
+    #hrp-mindmap .table-scroll-edge {
+      display: none;
+    }
+    #hrp-mindmap .mobile-site-menu[hidden] {
+      display: none;
+    }
+    #hrp-mindmap .mobile-site-menu .btn[aria-current="location"] {
+      background: var(--accent);
+      color: var(--accent-foreground);
     }
     #hrp-mindmap .topline {
       display: flex;
@@ -1466,6 +1479,19 @@ html>body{padding:0}</style>
       gap: 0.3rem;
       align-items: center;
     }
+    #hrp-mindmap .resource-guide {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      margin: 0 0 0.7rem;
+      padding: 0.6rem 0;
+      border-block: 1px solid var(--border);
+      color: var(--muted-foreground);
+    }
+    #hrp-mindmap .resource-guide svg {
+      flex: 0 0 auto;
+      color: var(--primary);
+    }
     #hrp-mindmap .resource-reveal {
       margin-top: 1rem;
       padding-top: 0.85rem;
@@ -1553,6 +1579,30 @@ html>body{padding:0}</style>
       min-height: 2rem;
       padding: 0.35rem;
     }
+    #hrp-mindmap .table-scroll-shell {
+      position: relative;
+    }
+    #hrp-mindmap .info-dialog {
+      width: min(30rem, calc(100vw - 1rem));
+      margin: auto;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--popover);
+      color: var(--popover-foreground);
+      box-shadow: 0 1rem 3rem color-mix(in srgb, var(--foreground) 22%, transparent);
+    }
+    #hrp-mindmap .info-dialog::backdrop {
+      background: color-mix(in srgb, var(--foreground) 40%, transparent);
+      backdrop-filter: blur(3px);
+    }
+    #hrp-mindmap .info-dialog-head {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+    }
     #hrp-mindmap .level-legend {
       display: flex;
       flex-wrap: wrap;
@@ -1609,6 +1659,37 @@ html>body{padding:0}</style>
     #hrp-mindmap .sort-indicator {
       color: var(--muted-foreground);
     }
+    @media (min-width: 601px) {
+      #hrp-mindmap .mobile-site-nav {
+        position: sticky;
+        top: 0.5rem;
+        z-index: 30;
+        display: block;
+        margin: 0 0 0.75rem;
+      }
+      #hrp-mindmap .mobile-menu-toggle {
+        display: none;
+      }
+      #hrp-mindmap .mobile-site-menu,
+      #hrp-mindmap .mobile-site-menu[hidden] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.35rem;
+        background: color-mix(in srgb, var(--popover) 94%, transparent);
+        box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--foreground) 10%, transparent);
+        backdrop-filter: blur(12px);
+      }
+      #hrp-mindmap .mobile-site-menu .btn {
+        min-height: 2rem;
+        padding-block: 0.35rem;
+      }
+      #hrp-mindmap :is(.topline, .expedition-banner, .search-area, .canvas, .detail, .library) {
+        scroll-margin-top: 4.5rem;
+      }
+    }
     @media (max-width: 900px) {
       #hrp-mindmap .expedition-banner {
         grid-template-columns: 1fr;
@@ -1632,7 +1713,52 @@ html>body{padding:0}</style>
     }
     @media (max-width: 600px) {
       #hrp-mindmap .frame {
+        overflow: visible;
         padding: 0.75rem;
+      }
+      #hrp-mindmap .mobile-site-nav {
+        position: sticky;
+        top: 0.35rem;
+        z-index: 30;
+        display: block;
+        margin: 0 0 0.75rem;
+      }
+      #hrp-mindmap .mobile-menu-toggle {
+        justify-content: space-between;
+        width: 100%;
+        border-color: color-mix(in srgb, var(--primary) 36%, var(--border) 64%);
+        background: color-mix(in srgb, var(--popover) 94%, transparent);
+        box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--foreground) 12%, transparent);
+        backdrop-filter: blur(12px);
+      }
+      #hrp-mindmap .mobile-menu-toggle > span {
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+      }
+      #hrp-mindmap .mobile-site-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+        margin-top: 0.4rem;
+        background: var(--popover);
+        box-shadow: 0 0.7rem 1.8rem color-mix(in srgb, var(--foreground) 16%, transparent);
+      }
+      #hrp-mindmap .mobile-site-menu .btn {
+        justify-content: flex-start;
+        width: 100%;
+        white-space: normal;
+      }
+      #hrp-mindmap :is(.topline, .expedition-banner, .search-area, .canvas, .detail, .library) {
+        scroll-margin-top: 4.5rem;
+      }
+      #hrp-mindmap .mobile-only,
+      #hrp-mindmap .table-scroll-cue {
+        display: flex;
+      }
+      #hrp-mindmap .detail-to-themes {
+        width: 100%;
+        margin-bottom: 0.75rem;
       }
       #hrp-mindmap .expedition-banner {
         min-height: 0;
@@ -1727,6 +1853,31 @@ html>body{padding:0}</style>
       #hrp-mindmap .library .table-responsive {
         overflow-x: auto;
       }
+      #hrp-mindmap .table-scroll-cue {
+        gap: 0.45rem;
+        align-items: center;
+        margin: 0 0 0.55rem;
+        color: var(--muted-foreground);
+      }
+      #hrp-mindmap .table-scroll-edge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+        width: 2.6rem;
+        align-items: flex-start;
+        justify-content: flex-end;
+        padding: 0.7rem 0.25rem 0 0;
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--background) 94%, transparent));
+        color: var(--foreground);
+        font-weight: 500;
+        pointer-events: none;
+      }
+      #hrp-mindmap .table-scroll-shell.is-at-end .table-scroll-edge {
+        display: none;
+      }
       #hrp-mindmap .node.is-center,
       #hrp-mindmap .node[data-node="fallbacks"] {
         grid-column: 1 / -1;
@@ -1744,6 +1895,21 @@ html>body{padding:0}</style>
   </style>
 
   <div class="frame">
+    <nav class="mobile-site-nav" aria-label="Plan du site">
+      <button type="button" class="btn mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-site-menu">
+        <span><i data-lucide="menu" aria-hidden="true"></i>Menu du site <span id="mobile-current-section">· Accueil</span></span>
+        <i data-lucide="chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="mobile-site-menu card" id="mobile-site-menu" hidden>
+        <button type="button" class="btn btn-ghost" data-mobile-target="top"><i data-lucide="home" aria-hidden="true"></i>Accueil</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="departure"><i data-lucide="map" aria-hidden="true"></i>Départ et carte</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="search"><i data-lucide="search" aria-hidden="true"></i>Recherche</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="themes"><i data-lucide="network" aria-hidden="true"></i>Choisir un thème</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="detail"><i data-lucide="list-tree" aria-hidden="true"></i>Détail du thème</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="resources"><i data-lucide="library" aria-hidden="true"></i>Toutes les ressources</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="metadata"><i data-lucide="info" aria-hidden="true"></i>Niveaux et durées</button>
+      </div>
+    </nav>
     <div class="topline">
       <div>
         <p class="eyebrow text-small">Haute Route Pyrénéenne · aide-mémoire avancé</p>
@@ -1915,6 +2081,7 @@ html>body{padding:0}</style>
           <span id="detail-position">1 sur 8</span>
           <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></div>
         </div>
+        <button type="button" class="btn btn-ghost mobile-only detail-to-themes" id="detail-to-themes"><i data-lucide="arrow-up" aria-hidden="true"></i>Revenir au choix des thèmes</button>
         <h2 id="detail-title">Vue globale</h2>
         <p class="summary" id="detail-summary">Commencer large : ce qui tient l'ensemble, avant de descendre dans les sujets sensibles ou techniques.</p>
         <div class="badge-row" id="detail-badges">
@@ -2093,21 +2260,33 @@ html>body{padding:0}</style>
           </nav>
         </div>
       </div>
-      <div class="table-responsive">
-        <table class="table table-sm">
+      <p class="table-scroll-cue text-small"><i data-lucide="move-horizontal" aria-hidden="true"></i>Faire glisser le tableau vers la gauche pour voir les colonnes Durée et Niveau.</p>
+      <div class="table-scroll-shell" id="table-scroll-shell">
+        <div class="table-responsive" id="resource-table-scroll">
+          <table class="table table-sm">
           <thead>
             <tr>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="theme">Thème <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="title">Ressource <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="format">Format <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="duration">Durée <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les durées" data-tooltip="Le signe ≈ indique une estimation pour une consultation ciblée. Les durées des podcasts sont celles annoncées par les éditeurs."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
-              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="level">Niveau <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les niveaux" data-tooltip="Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
+              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="duration">Durée <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les durées" data-info-title="Comprendre les durées" data-info-text="Le signe ≈ indique une estimation pour une consultation ciblée. Les durées des podcasts sont celles annoncées par les éditeurs." data-tooltip="Le signe ≈ indique une estimation pour une consultation ciblée. Les durées des podcasts sont celles annoncées par les éditeurs."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
+              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="level">Niveau <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les niveaux" data-info-title="Comprendre les niveaux" data-info-text="Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité." data-tooltip="Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
             </tr>
           </thead>
-          <tbody id="resource-library-body"></tbody>
-        </table>
+            <tbody id="resource-library-body"></tbody>
+          </table>
+        </div>
+        <span class="table-scroll-edge" aria-hidden="true">→</span>
       </div>
     </section>
+
+    <dialog class="info-dialog" id="table-info-dialog" aria-labelledby="table-info-title">
+      <div class="info-dialog-head">
+        <h2 id="table-info-title">Information</h2>
+        <button type="button" class="btn btn-ghost" id="table-info-close" aria-label="Fermer l'information"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+      <p id="table-info-text"></p>
+    </dialog>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -2288,7 +2467,9 @@ html>body{padding:0}</style>
       const detail = root.querySelector('.detail');
       const badges = root.querySelector('#detail-badges');
       const nextDepth = root.querySelector('#next-depth');
+      const detailToThemes = root.querySelector('#detail-to-themes');
       const searchInput = root.querySelector('#hrp-search');
+      const searchArea = root.querySelector('.search-area');
       const searchStatus = root.querySelector('#search-status');
       const searchResults = root.querySelector('#search-results');
       const hint = root.querySelector('#hint');
@@ -2302,13 +2483,25 @@ html>body{padding:0}</style>
       const jumpThemes = root.querySelector('#jump-themes');
       const jumpResources = root.querySelector('#jump-resources');
       const themeExplorer = root.querySelector('#theme-explorer');
+      const departureBanner = root.querySelector('.expedition-banner');
       const resourceLibrary = root.querySelector('#resource-library');
       const resourceLibraryBody = root.querySelector('#resource-library-body');
+      const tableScroll = root.querySelector('#resource-table-scroll');
+      const tableScrollShell = root.querySelector('#table-scroll-shell');
       const libraryToThemes = root.querySelector('#library-to-themes');
       const libraryToTop = root.querySelector('#library-to-top');
       const pageTop = root.querySelector('.topline');
       const themeMenu = root.querySelector('#theme-menu');
       const sortControls = Array.from(root.querySelectorAll('[data-sort]'));
+      const mobileMenuToggle = root.querySelector('#mobile-menu-toggle');
+      const mobileSiteMenu = root.querySelector('#mobile-site-menu');
+      const mobileCurrentSection = root.querySelector('#mobile-current-section');
+      const mobileMenuMedia = globalThis.matchMedia?.('(max-width: 600px)');
+      const tableInfoDialog = root.querySelector('#table-info-dialog');
+      const tableInfoTitle = root.querySelector('#table-info-title');
+      const tableInfoText = root.querySelector('#table-info-text');
+      const tableInfoClose = root.querySelector('#table-info-close');
+      const tableInfoButtons = Array.from(root.querySelectorAll('.table-info'));
       const order = ['overview', 'route', 'weather', 'effort', 'material', 'food', 'team', 'fallbacks'];
       const content = {
         overview: {
@@ -2394,6 +2587,13 @@ html>body{padding:0}</style>
       const levelOrder = { 'Accessible': 1, 'Confirmé': 2, 'Pointu': 3 };
       const levelClasses = { 'Accessible': 'level-accessible', 'Confirmé': 'level-confirmed', 'Pointu': 'level-pointed' };
       const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
+
+      root.querySelectorAll('.resources').forEach(resources => {
+        const guide = document.createElement('div');
+        guide.className = 'resource-guide text-small';
+        guide.innerHTML = '<i data-lucide="info" aria-hidden="true"></i><p><strong>Niveau</strong> = prérequis nécessaires, pas qualité du contenu · <strong>≈</strong> = durée estimée.</p>';
+        resources.prepend(guide);
+      });
 
       function scrollToSection(element) {
         const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -2586,7 +2786,12 @@ html>body{padding:0}</style>
 
       root.querySelector('.node-layer').addEventListener('click', event => {
         const node = event.target.closest('.node[data-node]');
-        if (node && root.contains(node)) activate(node.dataset.node);
+        if (node && root.contains(node)) {
+          activate(node.dataset.node);
+          if (globalThis.matchMedia?.('(max-width: 600px)').matches) {
+            scrollToSection(detail);
+          }
+        }
       });
 
       jumpThemes.addEventListener('click', () => {
@@ -2603,6 +2808,111 @@ html>body{padding:0}</style>
 
       libraryToTop.addEventListener('click', () => {
         scrollToSection(pageTop);
+      });
+
+      detailToThemes.addEventListener('click', () => {
+        scrollToSection(themeExplorer);
+      });
+
+      const mobileTargets = new Map([
+        ['top', pageTop],
+        ['departure', departureBanner],
+        ['search', searchArea],
+        ['themes', themeExplorer],
+        ['detail', detail],
+        ['resources', resourceLibrary]
+      ]);
+
+      function setMobileMenu(open) {
+        const isMobile = mobileMenuMedia?.matches ?? globalThis.innerWidth <= 600;
+        mobileSiteMenu.hidden = isMobile ? !open : false;
+        mobileMenuToggle.setAttribute('aria-expanded', String(isMobile && open));
+      }
+
+      function syncResponsiveMenu() {
+        setMobileMenu(false);
+      }
+
+      if (mobileMenuMedia?.addEventListener) mobileMenuMedia.addEventListener('change', syncResponsiveMenu);
+      else mobileMenuMedia?.addListener?.(syncResponsiveMenu);
+      syncResponsiveMenu();
+
+      mobileMenuToggle.addEventListener('click', () => {
+        setMobileMenu(mobileMenuToggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      mobileSiteMenu.addEventListener('click', event => {
+        const button = event.target.closest('[data-mobile-target]');
+        if (!button) return;
+        if (button.dataset.mobileTarget === 'metadata') {
+          setMobileMenu(false);
+          openTableInfo(
+            'Comprendre les niveaux et durées',
+            'Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité. Le signe ≈ indique une durée estimée pour une consultation ciblée ; les durées des podcasts sont celles annoncées par les éditeurs.'
+          );
+          return;
+        }
+        const target = mobileTargets.get(button.dataset.mobileTarget);
+        setMobileMenu(false);
+        if (target) scrollToSection(target);
+      });
+
+      const sectionMarkers = [
+        { key: 'top', element: pageTop, label: 'Accueil' },
+        { key: 'departure', element: departureBanner, label: 'Départ' },
+        { key: 'search', element: searchArea, label: 'Recherche' },
+        { key: 'themes', element: themeExplorer, label: 'Thèmes' },
+        { key: 'detail', element: detail, label: 'Détail' },
+        { key: 'resources', element: resourceLibrary, label: 'Ressources' }
+      ];
+      let sectionUpdatePending = false;
+      function updateCurrentSection() {
+        sectionUpdatePending = false;
+        const marker = globalThis.innerHeight * 0.3;
+        let current = sectionMarkers[0];
+        sectionMarkers.forEach(section => {
+          if (section.element.getBoundingClientRect().top <= marker) current = section;
+        });
+        mobileCurrentSection.textContent = `· ${current.label}`;
+        mobileSiteMenu.querySelectorAll('[data-mobile-target]').forEach(button => {
+          if (button.dataset.mobileTarget === current.key) button.setAttribute('aria-current', 'location');
+          else button.removeAttribute('aria-current');
+        });
+      }
+      globalThis.addEventListener('scroll', () => {
+        if (sectionUpdatePending) return;
+        sectionUpdatePending = true;
+        globalThis.requestAnimationFrame(updateCurrentSection);
+      }, { passive: true });
+      updateCurrentSection();
+
+      function updateTableScrollEdge() {
+        const atEnd = tableScroll.scrollLeft + tableScroll.clientWidth >= tableScroll.scrollWidth - 4;
+        tableScrollShell.classList.toggle('is-at-end', atEnd);
+      }
+      tableScroll.addEventListener('scroll', updateTableScrollEdge, { passive: true });
+      globalThis.addEventListener('resize', updateTableScrollEdge, { passive: true });
+      updateTableScrollEdge();
+
+      function openTableInfo(title, text) {
+        tableInfoTitle.textContent = title;
+        tableInfoText.textContent = text;
+        if (typeof tableInfoDialog.showModal === 'function') tableInfoDialog.showModal();
+        else tableInfoDialog.setAttribute('open', '');
+      }
+
+      function closeTableInfo() {
+        if (typeof tableInfoDialog.close === 'function') tableInfoDialog.close();
+        else tableInfoDialog.removeAttribute('open');
+      }
+      tableInfoButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          openTableInfo(button.dataset.infoTitle, button.dataset.infoText);
+        });
+      });
+      tableInfoClose.addEventListener('click', closeTableInfo);
+      tableInfoDialog.addEventListener('click', event => {
+        if (event.target === tableInfoDialog) closeTableInfo();
       });
 
       sortControls.forEach(control => {
