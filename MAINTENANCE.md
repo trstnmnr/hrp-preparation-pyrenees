@@ -41,6 +41,22 @@ révoquer le secret concerné et nettoyer l'historique avant de republier.
 - réévaluer les liens uniquement avant un partage ou une mise à jour ;
 - archiver le dépôt et passer Figma en lecture seule lorsque le site est retiré.
 
+## Référence Figma
+
+Fichier privé : [HRP - référence visuelle mobile et ordinateur](https://www.figma.com/design/YxW3bKmgcPDN5gY7p55kqu)
+
+Le fichier contient :
+
+- une vue ordinateur complète de la bannière, des huit thèmes et du tableau ;
+- une vue mobile de la navigation persistante et de la bannière sans espace vide ;
+- les deux composants visuels réutilisés et les règles de gouvernance du projet.
+
+Le forfait Figma Starter a atteint sa limite d'appels pendant la création. Ne pas
+souscrire un forfait payant pour ce seul projet : poursuivre les finitions dans
+le navigateur ou attendre le renouvellement de la limite. Les textes, les URL,
+les métadonnées et les comportements interactifs restent exclusivement dans
+`index.html`.
+
 ## Retrait prévu
 
 Le 31 août 2026 à 12 h, heure de Paris :

@@ -13,7 +13,8 @@ heure de Paris. Le dépôt GitHub destiné à recevoir ce projet doit rester pri
 - `index.html` contient le site complet et interactif.
 - `build.mjs` produit le worker statique attendu par OpenAI Sites.
 - `publication-manifest.json` décrit la version effectivement publiée.
-- Figma sert de référence visuelle ; le code reste la source de production.
+- [Figma](https://www.figma.com/design/YxW3bKmgcPDN5gY7p55kqu) sert de référence
+  visuelle privée ; le code reste la source de production.
 
 ## Contrôles
 
