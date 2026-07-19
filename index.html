@@ -1907,7 +1907,7 @@ html>body{padding:0}</style>
         <button type="button" class="btn btn-ghost" data-mobile-target="themes"><i data-lucide="network" aria-hidden="true"></i>Choisir un thème</button>
         <button type="button" class="btn btn-ghost" data-mobile-target="detail"><i data-lucide="list-tree" aria-hidden="true"></i>Détail du thème</button>
         <button type="button" class="btn btn-ghost" data-mobile-target="resources"><i data-lucide="library" aria-hidden="true"></i>Toutes les ressources</button>
-        <button type="button" class="btn btn-ghost" data-mobile-target="metadata"><i data-lucide="info" aria-hidden="true"></i>Niveaux et durées</button>
+        <button type="button" class="btn btn-ghost" data-mobile-target="metadata"><i data-lucide="info" aria-hidden="true"></i>Guide des ressources</button>
       </div>
     </nav>
     <div class="topline">
@@ -1995,7 +1995,7 @@ html>body{padding:0}</style>
     <ol class="guide-strip" aria-label="Mode d'emploi en trois étapes">
       <li><span>1</span>Choisir un thème</li>
       <li><span>2</span>Relire les points de vigilance</li>
-      <li><span>3</span>Comparer durée et niveau</li>
+      <li><span>3</span>Choisir une ressource selon le temps et sa technicité</li>
     </ol>
 
     <div class="search-area" role="search">
@@ -2269,8 +2269,8 @@ html>body{padding:0}</style>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="theme">Thème <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="title">Ressource <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
               <th scope="col" aria-sort="none"><button type="button" class="btn btn-ghost sort-control" data-sort="format">Format <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
-              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="duration">Durée <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les durées" data-info-title="Comprendre les durées" data-info-text="Le signe ≈ indique une estimation pour une consultation ciblée. Les durées des podcasts sont celles annoncées par les éditeurs." data-tooltip="Le signe ≈ indique une estimation pour une consultation ciblée. Les durées des podcasts sont celles annoncées par les éditeurs."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
-              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="level">Niveau <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les niveaux" data-info-title="Comprendre les niveaux" data-info-text="Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité." data-tooltip="Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
+              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="duration">Durée <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les durées" data-info-title="Comprendre la durée des ressources" data-info-text="Cette indication correspond au temps à prévoir pour consulter la ressource. Le signe ≈ signale une estimation pour une lecture ciblée ; pour les podcasts, la durée est celle annoncée par l'éditeur." data-tooltip="Temps à prévoir pour consulter la ressource ; ≈ signale une estimation."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
+              <th scope="col" aria-sort="none"><div class="table-heading"><button type="button" class="btn btn-ghost sort-control" data-sort="level">Niveau <span class="sort-indicator" aria-hidden="true">↕</span></button><button type="button" class="btn btn-ghost table-info" aria-label="Informations sur les niveaux" data-info-title="Comprendre le niveau des ressources" data-info-text="Cette indication concerne les connaissances utiles pour comprendre la ressource, pas sa qualité : Accessible = rappel rapide ; Confirmé = notions déjà pratiquées ; Pointu = contenu technique." data-tooltip="Connaissances utiles pour comprendre la ressource, pas sa qualité."><i data-lucide="info" aria-hidden="true"></i></button></div></th>
             </tr>
           </thead>
             <tbody id="resource-library-body"></tbody>
@@ -2591,7 +2591,7 @@ html>body{padding:0}</style>
       root.querySelectorAll('.resources').forEach(resources => {
         const guide = document.createElement('div');
         guide.className = 'resource-guide text-small';
-        guide.innerHTML = '<i data-lucide="info" aria-hidden="true"></i><p><strong>Niveau</strong> = prérequis nécessaires, pas qualité du contenu · <strong>≈</strong> = durée estimée.</p>';
+        guide.innerHTML = '<i data-lucide="info" aria-hidden="true"></i><p>Ces indications décrivent chaque ressource : <strong>niveau</strong> = connaissances utiles et technicité, pas qualité du contenu · <strong>durée</strong> = temps de consultation ; <strong>≈</strong> signale une estimation.</p>';
         resources.prepend(guide);
       });
 
@@ -2847,8 +2847,8 @@ html>body{padding:0}</style>
         if (button.dataset.mobileTarget === 'metadata') {
           setMobileMenu(false);
           openTableInfo(
-            'Comprendre les niveaux et durées',
-            'Le niveau indique les prérequis nécessaires pour comprendre le contenu, pas sa qualité. Le signe ≈ indique une durée estimée pour une consultation ciblée ; les durées des podcasts sont celles annoncées par les éditeurs.'
+            'Comment lire les indications des ressources ?',
+            'Ces repères concernent les articles, cartes, podcasts et vidéos proposés sur le site. La durée indique le temps à prévoir pour les consulter ; le signe ≈ signale une estimation. Le niveau décrit les connaissances utiles pour les comprendre, pas leur qualité : Accessible = rappel rapide ; Confirmé = notions déjà pratiquées ; Pointu = contenu technique.'
           );
           return;
         }
