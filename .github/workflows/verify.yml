@@ -1,4 +1,4 @@
-name: Verify site
+name: Verify and publish site
 
 on:
   pull_request:
@@ -8,6 +8,8 @@ on:
       - package.json
       - publication-manifest.json
       - robots.txt
+      - README.md
+      - MAINTENANCE.md
       - scripts/**
       - .github/workflows/verify.yml
   push:
@@ -19,6 +21,8 @@ on:
       - package.json
       - publication-manifest.json
       - robots.txt
+      - README.md
+      - MAINTENANCE.md
       - scripts/**
       - .github/workflows/verify.yml
   workflow_dispatch:
@@ -41,3 +45,36 @@ jobs:
           node-version: 20
       - run: npm run check
       - run: npm run build
+
+  prepare-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir pages-artifact
+          cp index.html robots.txt pages-artifact/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages-artifact
+
+  deploy-pages:
+    needs: prepare-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
