@@ -2,11 +2,15 @@
 
 ## Statut
 
-Site temporairement public sur OpenAI Sites :
+Site publié avec GitHub Pages :
+<https://trstnmnr.github.io/hrp-preparation-pyrenees/>
+
+La version OpenAI Sites reste temporairement accessible, indépendamment de
+GitHub Pages :
 <https://hrp-preparation-pyrenees.tristan-meunier.chatgpt.site>
 
-La version publique est retirée de l'accès public le 31 août 2026 à 12 h,
-heure de Paris. Le dépôt GitHub destiné à recevoir ce projet doit rester privé.
+Le retrait prévu le 31 août 2026 à 12 h, heure de Paris, concerne uniquement la
+version OpenAI Sites. Le dépôt GitHub est public afin de permettre GitHub Pages.
 
 ## Source de vérité
 
@@ -62,6 +66,11 @@ volontairement vers eux.
 
 ## Publication
 
-La publication reste manuelle : contrôle local, commit Git, version Sites,
-déploiement, puis contrôle réel à 320 px et 1 440 px. Voir `MAINTENANCE.md` pour
-le fonctionnement durable et frugal du projet.
+Le workflow GitHub Actions unique vérifie chaque pull request. Après une mise à
+jour de `main`, il contrôle et construit le site, puis publie uniquement
+`index.html` et `robots.txt` avec GitHub Pages. Le chemin public est
+`/hrp-preparation-pyrenees/` ; le site autonome n'exige pas de copie adaptée du
+code source.
+
+La publication OpenAI Sites reste séparée et manuelle. Voir `MAINTENANCE.md`
+pour les contrôles, le fonctionnement durable et le retour arrière.
