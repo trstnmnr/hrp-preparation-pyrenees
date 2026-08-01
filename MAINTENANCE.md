@@ -2,11 +2,12 @@
 
 ## Principes
 
-1. Le dépôt GitHub reste privé.
+1. Le dépôt GitHub reste public tant que GitHub Pages est utilisé.
 2. `index.html` est la source de production ; Figma est une référence visuelle.
 3. Une modification répond à un besoin observé, pas à une possibilité technique.
 4. Aucune dépendance n'est ajoutée sans gain net de sécurité ou de maintenance.
-5. La publication sur OpenAI Sites reste une action manuelle et vérifiée.
+5. GitHub Pages est publié automatiquement après validation de `main`.
+6. La publication OpenAI Sites reste indépendante, manuelle et vérifiée.
 
 ## Cycle de modification
 
@@ -16,7 +17,33 @@
 4. Exécuter `npm run check` puis `npm run build`.
 5. Contrôler le rendu à 320 px et 1 440 px.
 6. Relire la pull request avant fusion.
-7. Publier manuellement sur OpenAI Sites et mettre à jour le manifeste.
+7. Fusionner la pull request : GitHub Actions vérifie puis publie GitHub Pages.
+8. Ne republier sur OpenAI Sites que si une mise à jour séparée est souhaitée,
+   puis mettre à jour le manifeste.
+
+## Publication GitHub Pages
+
+Le workflow `.github/workflows/verify.yml` est l'unique automatisation. Sur une
+pull request, il exécute les contrôles sans publier. Après une modification de
+`main`, il :
+
+1. exécute `npm run check` et `npm run build` ;
+2. prépare un artefact éphémère limité à `index.html` et `robots.txt` ;
+3. publie cet artefact à l'adresse
+   <https://trstnmnr.github.io/hrp-preparation-pyrenees/>.
+
+Le site reste autonome sous `/hrp-preparation-pyrenees/` : aucun chemin absolu
+vers la racine du domaine n'est utilisé. Aucune collecte, géolocalisation ou
+mesure d'audience n'est ajoutée par le workflow.
+
+## Retour arrière
+
+- Pour annuler une modification du site, rétablir le commit précédent sur
+  `main` : le workflow republie automatiquement cet état.
+- Pour suspendre seulement GitHub Pages, utiliser **Settings > Pages > Unpublish
+  site**. Cela ne modifie ni les fichiers Git ni la version OpenAI Sites.
+- Ne pas repasser le dépôt en privé sans vérifier d'abord l'effet sur GitHub
+  Pages ; ce changement de visibilité reste une décision séparée.
 
 ## Contrôle de confidentialité
 
